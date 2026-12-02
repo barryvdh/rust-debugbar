@@ -236,7 +236,7 @@ fn stacked_data_in_storage() {
         driver.get_session_value(&namespace),
         Some(json!({ id.clone(): null }))
     );
-    assert_eq!(debugbar.stacked_ids(false), [id.clone()]);
+    assert_eq!(debugbar.stacked_ids(false), std::slice::from_ref(&id));
 
     debugbar.send_data_in_headers(Some(true));
     let headers = driver.take_headers();
