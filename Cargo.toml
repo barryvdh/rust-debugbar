@@ -1,0 +1,34 @@
+[package]
+name = "debugbar"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.86"
+description = "Debug bar in the browser for Rust web applications (port of php-debugbar)"
+license = "MIT"
+keywords = ["debug", "debugbar", "toolbar", "profiler", "dev"]
+categories = ["development-tools::debugging", "web-programming"]
+include = ["src/**", "resources/**", "build.rs", "README.md", "LICENSE"]
+
+[features]
+default = []
+# SQLite storage backend
+sqlite = ["dep:rusqlite"]
+# Middleware for axum
+axum = ["dep:axum"]
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }
+getrandom = "0.2"
+rusqlite = { version = "0.32", features = ["bundled"], optional = true }
+axum = { version = "0.8", optional = true }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "time"] }
+tower = { version = "0.5", features = ["util"] }
+
+[[example]]
+name = "demo"
+required-features = ["axum", "sqlite"]
+
+[package.metadata.docs.rs]
+all-features = true
