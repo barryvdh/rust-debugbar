@@ -5,6 +5,7 @@ edition = "2021"
 rust-version = "1.86"
 description = "Debug bar in the browser for Rust web applications (port of php-debugbar)"
 license = "MIT"
+repository = "https://github.com/barryvdh/rust-debugbar"
 keywords = ["debug", "debugbar", "toolbar", "profiler", "dev"]
 categories = ["development-tools::debugging", "web-programming"]
 include = ["src/**", "resources/**", "build.rs", "README.md", "LICENSE"]
